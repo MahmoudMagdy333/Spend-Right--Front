@@ -337,14 +337,34 @@ EMAIL_FROM=SpendRight <your_email@gmail.com>
 Create a `.env` file in the `Frontenderz` directory:
 
 ```env
-VITE_API_URL=http://localhost:3000/api/v1
-VITE_AUTH_URL=http://localhost:3000/api/v9/auth
+VITE_API_URL=https://spend-right-backend.vercel.app/api/v1
+VITE_AUTH_URL=https://spend-right-backend.vercel.app/api/v9/auth
 # Optional: frontend URL used for some OAuth flows
 VITE_FRONTEND_URL=http://localhost:5173
 VITE_GOOGLE_CLIENT_ID=xxx.apps.googleusercontent.com
 VITE_STRIPE_PUBLISHABLE_KEY=pk_test_xxx
 ```
 
+### Setting Vercel Environment Variables (recommended) ✅
+
+For production you should set these on your Vercel project so the frontend uses the deployed backend URLs.
+
+- VITE_API_URL = https://spend-right-backend.vercel.app/api/v1
+- VITE_AUTH_URL = https://spend-right-backend.vercel.app/api/v9/auth
+
+Options:
+
+1) Vercel Dashboard (UI):
+   - Open https://vercel.com, go to your project → Settings → Environment Variables → Add Variable.
+   - Add `VITE_API_URL` (value above), set the environment (Preview/Production), and save.
+   - Add `VITE_AUTH_URL` likewise.
+
+2) Vercel CLI (quick):
+   - Install and login: `npm i -g vercel` → `vercel login`.
+   - Run `vercel env add VITE_API_URL production` and paste `https://spend-right-backend.vercel.app/api/v1` when prompted.
+   - Run `vercel env add VITE_AUTH_URL production` and paste `https://spend-right-backend.vercel.app/api/v9/auth` when prompted.
+
+After adding env vars, redeploy the project to pick up the new values.
 ### Running the Application
 
 **Start Backend:**
@@ -367,7 +387,7 @@ Open your browser: `http://localhost:5173`
 
 ### Base URL
 ```
-http://localhost:3000/api/v1
+https://spend-right-backend.vercel.app/api/v1
 ```
 
 ### Authentication Endpoints

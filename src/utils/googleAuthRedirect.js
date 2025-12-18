@@ -3,7 +3,7 @@
 
 export const googleAuthRedirect = () => {
   const clientId = '404150999973-cgn11ujpbkfg5m4jk9hv8s8nrj1rs6nr.apps.googleusercontent.com';
-  const redirectUri = `${import.meta.env.VITE_AUTH_URL || 'http://localhost:3000/api/v9/auth'}/google/callback`;
+  const redirectUri = `${import.meta.env.VITE_AUTH_URL || 'https://spend-right-backend.vercel.app/api/v9/auth'}/google/callback`;
   const scope = 'email profile';
   
   const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?` +
@@ -21,7 +21,7 @@ export const googleAuthRedirect = () => {
 export const handleGoogleCallback = async (code) => {
   try {
     // Send authorization code to backend
-    const response = await fetch(`${import.meta.env.VITE_AUTH_URL || 'http://localhost:3000/api/v9/auth'}/google/callback`, {
+    const response = await fetch(`${import.meta.env.VITE_AUTH_URL || 'https://spend-right-backend.vercel.app/api/v9/auth'}/google/callback`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

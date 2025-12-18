@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const authBase = import.meta.env.VITE_AUTH_URL || 'http://localhost:3000/api/v9/auth';
+const authBase = import.meta.env.VITE_AUTH_URL || 'https://spend-right-backend.vercel.app/api/v9/auth';
 
 // Create a separate axios instance for auth endpoints (they use /api/v9/auth)
 const authAxios = axios.create({

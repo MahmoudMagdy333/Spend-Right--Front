@@ -6,12 +6,13 @@ import { receiptService } from './services/receipt.service';
 
 export const testConnection = async () => {
   console.log('🔍 Testing Backend Connection...');
-  console.log('Backend URL: http://localhost:3000');
+  const backendUrl = import.meta.env.VITE_API_URL || 'https://spend-right-backend.vercel.app/api/v1';
+  console.log('Backend URL:', backendUrl);
   
   try {
     // Test if backend is responding
     console.log('\n1️⃣ Testing backend availability...');
-    const response = await fetch('http://localhost:3000/api/v1/subscriptions/plans');
+    const response = await fetch(`${backendUrl}/subscriptions/plans`);
     if (response.ok) {
       console.log('✅ Backend is running and accessible!');
     } else {

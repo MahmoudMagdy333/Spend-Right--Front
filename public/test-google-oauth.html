@@ -30,7 +30,7 @@
             document.getElementById('response').textContent = 'Token: ' + response.credential.substring(0, 50) + '...';
             
             // Send to backend
-            fetch('http://localhost:3000/api/v9/auth/google', {
+            fetch('https://spend-right-backend.vercel.app/api/v9/auth/google', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

@@ -33,7 +33,7 @@ const ResetPasswordPage = () => {
 
     setLoading(true);
     try {
-      const authBase = import.meta.env.VITE_AUTH_URL || 'http://localhost:3000/api/v9/auth';
+      const authBase = import.meta.env.VITE_AUTH_URL || 'https://spend-right-backend.vercel.app/api/v9/auth';
     const response = await axios.patch(
         `${authBase}/reset-password/${token}`,
         { password, passwordConfirm }
