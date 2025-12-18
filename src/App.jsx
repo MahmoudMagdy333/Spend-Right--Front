@@ -30,7 +30,7 @@ import { useAppContext } from "./contexts/useAppContext.jsx";
 import { AIInsightsProvider, useAIInsights } from "./contexts/AIInsightsContext.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
-import Receipts from "./pages/receipts.jsx";
+import Receipts from "./pages/Receipts.jsx";
 import Dashboard from "./pages/dashboard.jsx";
 import SubscriptionSuccess from "./pages/Payment/SubscriptionSuccess.jsx";
 import SubscriptionCancel from "./pages/Payment/SubscriptionCancel.jsx";
