@@ -1,5 +1,5 @@
 import { Card } from "./ui/card";
-import { Button } from "./ui/Button";
+import { Button } from "./ui/button";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
