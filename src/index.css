@@ -1,0 +1,154 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+
+@plugin "tailwindcss-animate";
+@import "tailwindcss";
+@import "./styles/variables.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-white: #ffffff;
+  --color-purple-soft: #b26eea;
+  --color-purple-light: #a09afd;
+  --color-yellow-soft: #ffe791;
+  --color-purple-pastel: #b25ef7;
+  --color-light-pastel-purple: #8881ed;
+  --color-light-blue: #91bfff;
+  --color-warm-gray: #838383;
+  --color-dark-navy: #010c31;
+  --color-pastel-gray: #8b8b8b;
+
+  --color-dark-gray: #111217;
+  --color-medium-gray: #2c2c2c;
+  --color-light-gray: #d1d1d1;
+  --color-blue-deep: #0029ff;
+  --color-purple-mid: #8960ff;
+  --color-purple-medium: #af7eff;
+  --color-purple-warm: #a661ff;
+  --color-purple-shiny: #711aff;
+  --color-pink-pastel: #eaafff;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+.MuiTypography-root {
+  font-family: "Poppins", sans-serif !important;
+}
+
+.MuiButton-root {
+  font-family: "Poppins", sans-serif !important;
+}
+
+.switch {
+  font-size: 17px;
+  position: relative;
+  display: inline-block;
+  width: 3.5em;
+  height: 2em;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #fff;
+  border: 1px solid #adb5bd;
+  transition: 0.4s;
+  border-radius: 30px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 1.4em;
+  width: 1.4em;
+  border-radius: 20px;
+  left: 0.27em;
+  bottom: 0.25em;
+  background-color: #adb5bd;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #230c47;
+  border: 1px solid #230c47;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #230c47;
+}
+
+input:checked + .slider:before {
+  transform: translateX(1.4em);
+  background-color: #fff;
+}
+
+.contact-header,
+.login-btn {
+  background: #7f00ff;
+  background: -webkit-linear-gradient(to right, #b800d0, #7f00ff);
+  background: linear-gradient(to right, #b800d0, #7f00ff);
+}
+
+.logo-span {
+  color: #5c33f1;
+  color: -webkit-linear-gradient(to right, #5e54e9, #6a47e6);
+  color: linear-gradient(to right, #5e54e9, #6a47e6);
+}
+
+/* Toast Animation */
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+/* Modal Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+@keyframes scale-in {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out;
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Google OAuth</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <h1>Google OAuth Test Page</h1>
+    <div id="status">Loading...</div>
+    
+    <div id="g_id_onload"
+         data-client_id="404150999973-cgn11ujpbkfg5m4jk9hv8s8nrj1rs6nr.apps.googleusercontent.com"
+         data-callback="handleCredentialResponse">
+    </div>
+    
+    <div class="g_id_signin" data-type="standard"></div>
+    
+    <button onclick="testGoogleLogin()" style="margin-top: 20px; padding: 10px 20px; font-size: 16px;">
+        Manual Test Google Login
+    </button>
+
+    <pre id="response" style="margin-top: 20px; padding: 10px; background: #f0f0f0;"></pre>
+
+    <script>
+        function handleCredentialResponse(response) {
+            console.log("Encoded JWT ID token: " + response.credential);
+            document.getElementById('status').textContent = 'Received credential! Sending to backend...';
+            document.getElementById('response').textContent = 'Token: ' + response.credential.substring(0, 50) + '...';
+            
+            // Send to backend
+            fetch('http://localhost:3000/api/v9/auth/google', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ token: response.credential })
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log('Backend response:', data);
+                document.getElementById('status').textContent = 'Backend response received!';
+                document.getElementById('response').textContent = JSON.stringify(data, null, 2);
+                
+                if (data.status === 'success') {
+                    alert('Login successful! Token: ' + data.token.substring(0, 30) + '...');
+                    // Redirect to main app
+                    window.location.href = 'http://localhost:5173/dashboard?token=' + data.token;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('status').textContent = 'Error: ' + error.message;
+                document.getElementById('response').textContent = 'Error: ' + error.toString();
+            });
+        }
+
+        function testGoogleLogin() {
+            if (typeof google === 'undefined') {
+                alert('Google Sign-In library not loaded yet. Please wait a moment and try again.');
+                return;
+            }
+            
+            google.accounts.id.initialize({
+                client_id: '404150999973-cgn11ujpbkfg5m4jk9hv8s8nrj1rs6nr.apps.googleusercontent.com',
+                callback: handleCredentialResponse
+            });
+            
+            google.accounts.id.prompt();
+        }
+
+        window.onload = function() {
+            document.getElementById('status').textContent = 'Ready! Click the Google button above or the manual test button.';
+        };
+    </script>
+</body>
+</html>
