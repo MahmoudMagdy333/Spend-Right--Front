@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const base = import.meta.env.VITE_API_URL || 'http://localhost:3000/api/v1';
+
 const axiosInstance = axios.create({
-  baseURL: 'http://localhost:3000/api/v1',
+  baseURL: base,
   headers: {
     'Content-Type': 'application/json',
   },

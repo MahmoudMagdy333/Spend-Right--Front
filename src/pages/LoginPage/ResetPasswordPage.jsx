@@ -33,8 +33,9 @@ const ResetPasswordPage = () => {
 
     setLoading(true);
     try {
-      const response = await axios.patch(
-        `http://localhost:3000/api/v9/auth/reset-password/${token}`,
+      const authBase = import.meta.env.VITE_AUTH_URL || 'http://localhost:3000/api/v9/auth';
+    const response = await axios.patch(
+        `${authBase}/reset-password/${token}`,
         { password, passwordConfirm }
       );
 

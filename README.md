@@ -338,6 +338,9 @@ Create a `.env` file in the `Frontenderz` directory:
 
 ```env
 VITE_API_URL=http://localhost:3000/api/v1
+VITE_AUTH_URL=http://localhost:3000/api/v9/auth
+# Optional: frontend URL used for some OAuth flows
+VITE_FRONTEND_URL=http://localhost:5173
 VITE_GOOGLE_CLIENT_ID=xxx.apps.googleusercontent.com
 VITE_STRIPE_PUBLISHABLE_KEY=pk_test_xxx
 ```

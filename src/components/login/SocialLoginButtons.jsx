@@ -14,7 +14,8 @@ const SocialLoginButtons = () => {
     // Use OAuth2 redirect flow instead of Google Identity Services
     // This is more reliable and doesn't require JavaScript origins
     const clientId = '404150999973-cgn11ujpbkfg5m4jk9hv8s8nrj1rs6nr.apps.googleusercontent.com';
-    const redirectUri = encodeURIComponent('http://localhost:3000/api/v9/auth/google/callback');
+    const authBase = import.meta.env.VITE_AUTH_URL || 'http://localhost:3000/api/v9/auth';
+    const redirectUri = encodeURIComponent(`${authBase}/google/callback`);
     const scope = encodeURIComponent('email profile');
     const responseType = 'code';
     

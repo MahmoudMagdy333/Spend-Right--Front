@@ -1,8 +1,10 @@
 import axios from 'axios';
 
+const authBase = import.meta.env.VITE_AUTH_URL || 'http://localhost:3000/api/v9/auth';
+
 // Create a separate axios instance for auth endpoints (they use /api/v9/auth)
 const authAxios = axios.create({
-  baseURL: 'http://localhost:3000/api/v9/auth',
+  baseURL: authBase,
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
