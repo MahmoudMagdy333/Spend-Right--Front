@@ -56,13 +56,13 @@ const Hero = () => {
         </p>
         <div className="my-[3em] flex flex-wrap justify-center gap-[1.5em] lg:justify-start">
           <Link to={"/receipts"}>
-            <button className="w-40 py-[.8em] px-[1.9em] cursor-pointer rounded-md border-2 border-black uppercase bg-white text-black transition duration-200 text-sm shadow-[1px_1px_rgba(0,0,0),2px_2px_rgba(0,0,0),3px_3px_rgba(0,0,0),4px_4px_rgba(0,0,0),5px_5px_0px_0px_rgba(0,0,0)]">
+            <button className="w-40 py-[.8em] px-[1.9em] cursor-pointer rounded-md border-2 border-black uppercase bg-white text-black transition duration-200 text-sm shadow-[1px_1px_rgba(0,0,0),2px_2px_rgba(0,0,0),3px_3px_rgba(0,0,0),4px_4px_rgba(0,0,0),5px_5px_0px_0px_rgba(0,0,0)] hover:shadow-none hover:translate-x-[5px] hover:translate-y-[5px]">
               {t("start_btn")}
             </button>
           </Link>
 
           <Link to={"/about"}>
-            <button className="w-40 py-[.8em] px-[1.9em] cursor-pointer rounded-md border-2 border-black uppercase text-black transition duration-200 text-sm shadow-[1px_1px_rgba(0,0,0),2px_2px_rgba(0,0,0),3px_3px_rgba(0,0,0),4px_4px_rgba(0,0,0),5px_5px_0px_0px_rgba(0,0,0)]">
+            <button className="w-40 py-[.8em] px-[1.9em] cursor-pointer rounded-md border-2 border-black uppercase text-black transition duration-200 text-sm shadow-[1px_1px_rgba(0,0,0),2px_2px_rgba(0,0,0),3px_3px_rgba(0,0,0),4px_4px_rgba(0,0,0),5px_5px_0px_0px_rgba(0,0,0)] hover:shadow-none hover:translate-x-[5px] hover:translate-y-[5px]">
               {t("explore_btn")}
             </button>
           </Link>

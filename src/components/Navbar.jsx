@@ -276,7 +276,7 @@ const Navbar = () => {
             </Link>
           </div>
 
-          <Box className="hidden md:flex space-x-6 gap-6">
+          <Box className="hidden lg:flex space-x-6 gap-6">
             {navItems.map((item) => (
               <Typography
                 key={item.name}
@@ -311,7 +311,7 @@ const Navbar = () => {
             {!isAuthenticated ? (
               <Link
                 to="/login"
-                className="login-btn text-white text-[1em] font-semibold py-[.4em] px-[1.7em] rounded-[7px] cursor-pointer"
+                className="login-btn md:hidden lg:flex text-white text-[1em] font-semibold py-[.4em] px-[1.7em] rounded-[7px] cursor-pointer"
               >
                 {t("login_btn")}
               </Link>
@@ -325,12 +325,12 @@ const Navbar = () => {
             )}
             <Link
               to={getDashboardPath(user)}
-              className="p-2 rounded-full hover:bg-gray-200"
+              className="p-2 rounded-full hover:bg-gray-200 md:hidden lg:flex"
             >
               <LayoutDashboard className="w-6 h-6 text-purple-500" />
             </Link>
             <div
-              className="bg-purple-pastel rounded-full w-[35px] h-[35px] text-center relative cursor-pointer"
+              className="hidden lg:block bg-purple-pastel rounded-full w-[35px] h-[35px] text-center relative cursor-pointer"
               onClick={handleNotficicationToggle}
             >
               <NotificationsIcon
@@ -346,16 +346,16 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-[1em]">
+          <div className="lg:hidden flex items-center gap-[1em]">
             <IconButton
               edge="end"
               color="inherit"
               aria-label="menu"
               onClick={handleDrawerToggle}
-              className="hidden "
+              className="lg:hidden "
             >
               <MenuIcon
-                className={`md:hidden ${
+                className={`lg:hidden ${
                   theme === "light" ? "text-gray-800" : "text-white"
                 } `}
               />

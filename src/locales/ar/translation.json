@@ -115,7 +115,7 @@
   "Business": "أعمال",
   "billingMonthly": "يُحاسب شهرياً",
   "billingFree": "اشتراك مجاني",
-    "quotaRefreshOn": "تجدد الحصة في" ,
+  "quotaRefreshOn": "تجدد الحصة في",
   "billingYearly": "يُحاسب سنوياً",
   "buttonText": "اشترك الآن!",
   "trial_expired": "انتهت الفترة التجريبية",
@@ -844,8 +844,8 @@
   "activityTrend": {
     "date": "التاريخ",
     "totalSpendings": "إجمالي الإنفاق",
-    "totalReceipts": "إجمالي الفواتير"
-    , "totalSystemSpend": "إجمالي النظام",
+    "totalReceipts": "إجمالي الفواتير",
+    "totalSystemSpend": "إجمالي النظام",
     "avgPerDayThisMonth": "المتوسط اليومي (هذا الشهر)"
   },
   "addAdmin": {
@@ -862,5 +862,8 @@
   "viewAllUsers": {
     "title": "جميع المستخدمين",
     "close": "إغلاق"
-  }
+  },
+  "not_found_title": "لم يتم العثور على نتائج",
+  "not_found_subtitle": "لم نتمكن من العثور على ما تبحث عنه. حاول البحث مرة أخرى",
+  "not_found_btn": "العودة الى الصفحة الرئيسية"
 }

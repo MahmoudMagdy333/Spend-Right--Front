@@ -121,7 +121,7 @@
   "Business": "Business",
   "billingMonthly": "Billed monthly",
   "billingFree": "Billing Free",
-    "quotaRefreshOn": "Quota refreshes on",
+  "quotaRefreshOn": "Quota refreshes on",
   "billingYearly": "Billed yearly",
   "buttonText": "Subscribe Now!",
   "trial_expired": "Trial expired",
@@ -846,5 +846,8 @@
   "viewAllUsers": {
     "title": "All Users",
     "close": "Close"
-  }
+  },
+  "not_found_title": "No Results Found",
+  "not_found_subtitle": "We couldn't find what you searched for. Try searching again",
+  "not_found_btn": "Go Back Home"
 }
