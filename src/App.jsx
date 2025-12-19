@@ -38,6 +38,7 @@ import AdminDashboard from "./pages/admindashboard.jsx";
 import BusinessDashboard from "./pages/businessdashboard.jsx";
 import Export from "./pages/Export.jsx";
 import { ProtectedRoute } from "./components/ProtectedRoute.jsx";
+import NotFoundPage from "./pages/NotFoundPage";
 
 const Layout = ({ children }) => {
   const location = useLocation();
@@ -118,6 +119,7 @@ function App() {
                 <BusinessDashboard />
               </ProtectedRoute>
             } />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Layout>
       </AIInsightsProvider>
