@@ -46,7 +46,7 @@
                 if (data.status === 'success') {
                     alert('Login successful! Token: ' + data.token.substring(0, 30) + '...');
                     // Redirect to main app
-                    window.location.href = 'http://localhost:5173/dashboard?token=' + data.token;
+                    window.location.href = '/dashboard?token=' + data.token;
                 }
             })
             .catch(error => {
