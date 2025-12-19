@@ -7,7 +7,7 @@ import PrimaryButton from "../common/PrimaryButton.jsx";
 import i18n from "../../i18n.js";
 import useDarkMode from "../pricing/useDarkMode.js";
 import { authService } from "../../services/auth.service.js";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 const LoginForm = () => {
   const { t } = useTranslation();
@@ -121,9 +121,9 @@ const LoginForm = () => {
             {t("remember_me")}
           </span>
         </label>
-        <a href="/ForgotPassword" className="transition duration-150 font-bold">
+        <Link to="/forgot-password" className="transition duration-150 font-bold">
           {t("forgot_password")}
-        </a>
+        </Link>
       </div>
 
       <PrimaryButton disabled={loading}>
@@ -135,12 +135,12 @@ const LoginForm = () => {
         className="text-center mt-6 text-gray-600"
       >
         {t("signup_text")}
-        <a
-          href="/Register"
+        <Link
+          to="/register"
           className={`font-bold ${isArabic ? "mr-1" : "ml-1"}`}
         >
           {t("signup_button")}
-        </a>
+        </Link>
       </div>
     </form>
   );

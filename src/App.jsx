@@ -46,10 +46,9 @@ const Layout = ({ children }) => {
 
   const hideLayoutPages = [
     "/login",
-    "/Login",
-    "/Register",
-    "/ForgotPassword",
-    "/ForgotPasswordSuccess",
+    "/register",
+    "/forgot-password",
+    "/forgot-password-success",
   ];
   const hideLayout =
     hideLayoutPages.includes(location.pathname) ||
@@ -87,13 +86,12 @@ function App() {
             <Route path="/register" element={<Register />} />
             <Route path="/about" element={<About />} />
             <Route
-              path="/ForgotPasswordSuccess"
+              path="/forgot-password-success"
               element={<ForgotPasswordSuccess />}
             />
-            <Route path="/Pricing" element={<Pricing />} />
-            <Route path="/PaymentSuccessPage" element={<PaymentSuccessPage />} />
-            <Route path="/forgotPassword" element={<ForgotPassword />} />
-            <Route path="/ForgotPassword" element={<ForgotPassword />} />
+            <Route path="/pricing" element={<Pricing />} />
+            <Route path="/payment-success" element={<PaymentSuccessPage />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password/:token" element={<ResetPassword />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/Checkout" element={<Checkout />} />
