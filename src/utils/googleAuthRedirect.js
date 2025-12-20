@@ -2,7 +2,7 @@
 // This is more reliable and works in all browsers
 
 export const googleAuthRedirect = () => {
-  const clientId = '404150999973-cgn11ujpbkfg5m4jk9hv8s8nrj1rs6nr.apps.googleusercontent.com';
+  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || '404150999973-cgn11ujpbkfg5m4jk9hv8s8nrj1rs6nr.apps.googleusercontent.com';
   const redirectUri = `${import.meta.env.VITE_AUTH_URL || 'https://spend-right-backend.vercel.app/api/v9/auth'}/google/callback`;
   const scope = 'email profile';
   
