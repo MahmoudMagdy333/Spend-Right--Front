@@ -10,17 +10,32 @@ const SocialLoginButtons = () => {
   const isRTL = i18n.language === "ar";
   const navigate = useNavigate();
 
-  const handleGoogleLogin = () => {
-    // Use OAuth2 redirect flow instead of Google Identity Services
-    // This is more reliable and doesn't require JavaScript origins
-    const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || '404150999973-cgn11ujpbkfg5m4jk9hv8s8nrj1rs6nr.apps.googleusercontent.com';
+  const handleGoogleLogin = async () => {
+    // Fetch client id at runtime from backend config endpoint (fallback to env var if needed)
+    let clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
     const authBase = import.meta.env.VITE_AUTH_URL || 'https://spend-right-backend.vercel.app/api/v9/auth';
+
+    try {
+      const res = await fetch(`${authBase}/config`);
+      if (res.ok) {
+        const json = await res.json();
+        if (json.googleClientId) clientId = json.googleClientId;
+      }
+    } catch (e) {
+      /* ignore */
+    }
+
+    if (!clientId) {
+      alert('Google client ID not configured. Please contact the developer.');
+      return;
+    }
+
     const redirectUri = encodeURIComponent(`${authBase}/google/callback`);
     const scope = encodeURIComponent('email profile');
     const responseType = 'code';
-    
+
     const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=${responseType}&scope=${scope}&access_type=offline&prompt=consent`;
-    
+
     console.log('Redirecting to Google OAuth:', authUrl);
     window.location.href = authUrl;
   };

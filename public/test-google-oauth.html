@@ -10,14 +10,12 @@
     <h1>Google OAuth Test Page</h1>
     <div id="status">Loading...</div>
     
-    <div id="g_id_onload"
-         data-client_id="404150999973-cgn11ujpbkfg5m4jk9hv8s8nrj1rs6nr.apps.googleusercontent.com"
-         data-callback="handleCredentialResponse">
+    <div id="g_id_onload" data-client_id="" data-callback="handleCredentialResponse">
     </div>
     
     <div class="g_id_signin" data-type="standard"></div>
     
-    <button onclick="testGoogleLogin()" style="margin-top: 20px; padding: 10px 20px; font-size: 16px;">
+    <button id="manual-test" style="margin-top: 20px; padding: 10px 20px; font-size: 16px;">
         Manual Test Google Login
     </button>
 
@@ -56,19 +54,42 @@
             });
         }
 
-        function testGoogleLogin() {
+        async function testGoogleLogin() {
             if (typeof google === 'undefined') {
                 alert('Google Sign-In library not loaded yet. Please wait a moment and try again.');
                 return;
             }
-            
+
+            // Try to fetch client ID from backend config endpoint. Fallback to inline data attribute.
+            let clientId = '';
+            try {
+                const res = await fetch('/api/v9/auth/config');
+                if (res.ok) {
+                    const json = await res.json();
+                    clientId = json.googleClientId || '';
+                }
+            } catch (e) {
+                // ignore
+            }
+
+            // Fallback to the data attribute (if any)
+            if (!clientId) clientId = document.getElementById('g_id_onload').getAttribute('data-client_id') || '';
+
+            if (!clientId) {
+                alert('Google client ID not available. Please configure the backend or environment.');
+                return;
+            }
+
             google.accounts.id.initialize({
-                client_id: '404150999973-cgn11ujpbkfg5m4jk9hv8s8nrj1rs6nr.apps.googleusercontent.com',
+                client_id: clientId,
                 callback: handleCredentialResponse
             });
-            
+
             google.accounts.id.prompt();
         }
+
+        // Wire manual test button after config is loaded
+        document.getElementById('manual-test').addEventListener('click', testGoogleLogin);
 
         window.onload = function() {
             document.getElementById('status').textContent = 'Ready! Click the Google button above or the manual test button.';
