@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import { useAppContext } from "../contexts/useAppContext";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import NotificationsMenu from "./NotificationsMenu";
+import NotificationsModal from "./NotificationsModal";
 import { LayoutDashboard } from "lucide-react";
 import { authService } from "../services/auth.service";
 import { notificationService } from "../services/notification.service";
@@ -37,6 +38,7 @@ const getDashboardPath = (user) => {
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notificationsList, setNotificationsList] = useState(false);
+  const [showNotificationsModal, setShowNotificationsModal] = useState(false);
   const [showAccountPrompt, setShowAccountPrompt] = useState(false);
   const [user, setUser] = useState(null);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -393,6 +395,18 @@ const Navbar = () => {
           onClose={() => {
             setNotificationsList(false);
             loadUnreadCount(); // Refresh count when menu closes
+          }}
+          onRefreshCount={loadUnreadCount}
+          onOpenAll={() => setShowNotificationsModal(true)}
+        />
+      )}
+
+      {showNotificationsModal && (
+        <NotificationsModal
+          isOpen={showNotificationsModal}
+          onClose={() => {
+            setShowNotificationsModal(false);
+            loadUnreadCount();
           }}
           onRefreshCount={loadUnreadCount}
         />

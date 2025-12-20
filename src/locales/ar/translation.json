@@ -702,13 +702,36 @@
     "hours_ago": "منذ {{count}} ساعة",
     "yesterday": "أمس"
   },
+  "notifications_modal": {
+    "title": "كل الإشعارات",
+    "close": "إغلاق",
+    "load_more": "عرض المزيد"
+  },
   "notification_messages": {
     "receipt_created": "تمت معالجة فاتورة من {{merchant}} (${{amount}}) بنجاح وإضافتها إلى حسابك.",
     "receipt_updated": "تم تحديث فاتورة من {{merchant}} (${{amount}}).",
     "receipt_deleted": "تم حذف فاتورة من {{merchant}} (${{amount}}) من حسابك.",
     "receipt_created_title": "تم إنشاء الفاتورة",
     "receipt_updated_title": "تم تحديث الفاتورة",
-    "receipt_deleted_title": "تم حذف الفاتورة"
+    "receipt_deleted_title": "تم حذف الفاتورة",
+    "admin_contact": "رسالة اتصال جديدة من {{fullName}} ({{email}})",
+    "admin_contact_title": "رسالة اتصال جديدة",
+    "payment_success": "تمت معالجة دفعتك بمبلغ {{amount}} لخطة {{plan}} بنجاح. اشتراكك الآن نشط!",
+    "payment_success_title": "تم تسديد الدفعة بنجاح!",
+    "subscription_activated": "اشتراك {{plan}} الخاص بك نشط الآن ويمكنك البدء في الاستخدام!",
+    "subscription_activated_title": "تم تفعيل الاشتراك",
+    "subscription_deleted": "انتهى اشتراكك. تم تحويلك إلى الخطة المجانية.",
+    "subscription_deleted_title": "انتهى الاشتراك",
+    "payment_failed": "لم نتمكن من معالجة دفعتك. الرجاء تحديث وسيلة الدفع للاستمرار في الاشتراك.",
+    "payment_failed_title": "فشل الدفع"
+  },
+  "plans": {
+    "classic_consumer": "المشترك الكلاسيكي",
+    "premium_consumer": "المشترك المميز",
+    "specialized_business": "الأعمال المتقدمة",
+    "consumer": "مستهلك",
+    "consumer_premium": "مستهلك مميز",
+    "business_premium": "أعمال مميزة"
   },
   "filter_receipts": "تصفية الفواتير",
   "upload_success": "تم رفع الفاتورة. قد تستغرق المعالجة بضع ثوانٍ.",

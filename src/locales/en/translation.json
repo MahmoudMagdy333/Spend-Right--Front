@@ -727,13 +727,36 @@
     "hours_ago": "{{count}} hours ago",
     "yesterday": "Yesterday"
   },
+  "notifications_modal": {
+    "title": "All Notifications",
+    "close": "Close",
+    "load_more": "Load more"
+  },
   "notification_messages": {
     "receipt_created": "Receipt from {{merchant}} (${{amount}}) has been successfully processed and added to your account.",
     "receipt_updated": "Receipt from {{merchant}} (${{amount}}) has been updated.",
     "receipt_deleted": "Receipt from {{merchant}} (${{amount}}) has been deleted from your account.",
     "receipt_created_title": "Receipt Created",
     "receipt_updated_title": "Receipt Updated",
-    "receipt_deleted_title": "Receipt Deleted"
+    "receipt_deleted_title": "Receipt Deleted",
+    "admin_contact": "New contact message from {{fullName}} ({{email}})",
+    "admin_contact_title": "New Contact Message",
+    "payment_success": "Your payment of {{amount}} for {{plan}} has been processed successfully. Your subscription is now active!",
+    "payment_success_title": "Payment Successful!",
+    "subscription_activated": "Your {{plan}} subscription is now active and ready to use!",
+    "subscription_activated_title": "Subscription Activated",
+    "subscription_deleted": "Your subscription has ended. You've been moved to the free plan.",
+    "subscription_deleted_title": "Subscription Ended",
+    "payment_failed": "We couldn't process your payment. Please update your payment method to continue your subscription.",
+    "payment_failed_title": "Payment Failed"
+  },
+  "plans": {
+    "classic_consumer": "Classic Consumer",
+    "premium_consumer": "Premium Consumer",
+    "specialized_business": "Specialized Business",
+    "consumer": "Consumer",
+    "consumer_premium": "Consumer Premium",
+    "business_premium": "Business Premium"
   },
   "aiInsights": {
     "title": "AI Insights",

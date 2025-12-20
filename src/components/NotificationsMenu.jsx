@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { notificationService } from "../services/notification.service";
 
-const NotificationsMenu = ({ onClose, onRefreshCount }) => {
+const NotificationsMenu = ({ onClose, onRefreshCount, onOpenAll }) => {
   const { t, i18n } = useTranslation();
   const { theme } = useAppContext();
   const isArabic = i18n.language === "ar";
@@ -101,15 +101,60 @@ const NotificationsMenu = ({ onClose, onRefreshCount }) => {
   };
 
   const translateNotificationMessage = (notification) => {
-    // Try to parse the message to extract merchant and amount
+    // If backend provided a messageKey use it directly
+    if (notification.messageKey) {
+      const params = notification.messageParams || notification.metadata || {};
+      const paramsForT = { ...params };
+
+      // Localize plan name if a planId is provided
+      if (paramsForT.planId) {
+        paramsForT.plan = t(`plans.${paramsForT.planId}`);
+      }
+
+      // Format amount as currency for display
+      if (paramsForT.amount !== undefined && paramsForT.amount !== null) {
+        const amt = Number(paramsForT.amount);
+        if (!isNaN(amt)) {
+          paramsForT.amount = new Intl.NumberFormat(i18n.language, { style: 'currency', currency: 'USD' }).format(amt);
+        }
+      }
+
+      return t(notification.messageKey, paramsForT);
+    }
+
+    // Try to parse the message to extract known English patterns (backwards compatibility)
     const message = notification.message || '';
     const metadata = notification.metadata || {};
-    
-    // Check if it matches our notification patterns
+
+    // Payment success pattern: "Your payment of $19.99 for Premium Consumer has been processed successfully"
+    const paymentMatch = message.match(/Your payment of \$?([0-9,\.]+) for (.+?) has been processed successfully/i);
+    if (paymentMatch) {
+      const rawAmount = paymentMatch[1];
+      const rawPlan = paymentMatch[2];
+      const planId = rawPlan.toLowerCase().replace(/\s+/g, '_');
+      const localizedPlan = t(`plans.${planId}`);
+      const formattedAmount = (() => {
+        const n = Number((rawAmount || '').replace(/,/g, ''));
+        return isNaN(n) ? rawAmount : new Intl.NumberFormat(i18n.language, { style: 'currency', currency: 'USD' }).format(n);
+      })();
+
+      return t('notification_messages.payment_success', { amount: formattedAmount, plan: localizedPlan });
+    }
+
+    // Subscription activated fallback
+    const subMatch = message.match(/Your (.+?) subscription is now active/i);
+    if (subMatch) {
+      const rawPlan = subMatch[1];
+      const planId = rawPlan.toLowerCase().replace(/\s+/g, '_');
+      const localizedPlan = t(`plans.${planId}`);
+      return t('notification_messages.subscription_activated', { plan: localizedPlan });
+    }
+
+    // Receipt-related patterns
     const createdMatch = message.match(/Receipt from (.+?) \(\$(.+?)\) has been successfully processed/);
     const updatedMatch = message.match(/Receipt from (.+?) \(\$(.+?)\) has been updated/);
     const deletedMatch = message.match(/Receipt from (.+?) \(\$(.+?)\) has been deleted/);
-    
+
     if (createdMatch) {
       return t('notification_messages.receipt_created', {
         merchant: metadata.merchantName || createdMatch[1],
@@ -126,7 +171,12 @@ const NotificationsMenu = ({ onClose, onRefreshCount }) => {
         amount: metadata.amount || deletedMatch[2]
       });
     }
-    
+
+    // Payment failed fallback
+    if (/couldn.?t process your payment/i.test(message)) {
+      return t('notification_messages.payment_failed');
+    }
+
     // Return original message if no pattern matches
     return message;
   };
@@ -145,7 +195,9 @@ const NotificationsMenu = ({ onClose, onRefreshCount }) => {
     } else if (diffInHours < 48) {
       return t("notifications_menu.yesterday");
     } else {
-      return date.toLocaleDateString(isArabic ? 'ar-SA' : 'en-US', { month: 'short', day: 'numeric' });
+      // Use Gregorian months for Arabic by specifying the 'u-ca-gregory' extension
+      const locale = isArabic ? 'ar-SA-u-ca-gregory' : 'en-US';
+      return date.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
     }
   };
 
@@ -276,13 +328,12 @@ const NotificationsMenu = ({ onClose, onRefreshCount }) => {
             theme === "light" ? "border-gray-200" : "border-gray-600"
           }`}
         >
-          <Link
-            to="/notifications"
-            onClick={onClose}
+          <button
+            onClick={() => { onClose?.(); onOpenAll?.(); }}
             className="text-sm text-purple-pastel hover:text-purple-shiny transition-colors"
           >
             {t("notifications_menu.view_all")}
-          </Link>
+          </button>
         </div>
       )}
     </div>
